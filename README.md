@@ -46,7 +46,7 @@ Converts the wmc classification into a streamline index list (DIPY container), t
 
 | Output | Datatype | Description |
 |---|---|---|
-| `tcks` | `neuro/tcks` | Directory with one .tck tractogram per classified tract. |
+| `tcks` | `neuro/tcks` | `tcks/` with one .tck tractogram per classified tract, plus `tcks.json`. |
 
 ### Extract multi-tcks from wmc + wbfg or composite tck
 
@@ -73,7 +73,7 @@ Converts the wmc classification into a streamline index list (DIPY container), t
 
 | Output | Datatype | Description |
 |---|---|---|
-| `tcks` | `neuro/tcks` | Directory with one .tck tractogram per classified tract. |
+| `tcks` | `neuro/tcks` | `tcks/` with one .tck tractogram per classified tract, plus `tcks.json`. |
 
 <!-- brainlife-app:end -->
 
@@ -125,15 +125,21 @@ You need [Singularity/Apptainer](https://apptainer.org/) and [`jq`](https://jqla
 
 ## Outputs
 
+The `tcks` output is a standard [`neuro/tcks`](https://brainlife.io/datatypes/5dcf0047c4ae28d7f2298f48) dataset:
+
 ```text
 tcks/
-├── <tract name>.tck    one tractogram per tract in the classification
-└── …
+├── tcks/
+│   ├── <tract name>.tck    one tractogram per tract in the classification
+│   └── …
+└── tcks.json               one entry per tract: {"name", "filename", "nfibers"}
 ```
+
+Datasets made before 2026-12 have the `.tck` files directly in `tcks/`, with no `tcks.json`.
 
 ## Troubleshooting
 
-- **`something went wrong. check derivatives and logs`**: no `.tck` files were written to `tcks/`. Make sure the WMC classification was computed on the tractogram you provided.
+- **`something went wrong. check derivatives and logs`**: no `.tck` files were written to `tcks/tcks/`. Make sure the WMC classification was computed on the tractogram you provided.
 
 ## Citing
 
