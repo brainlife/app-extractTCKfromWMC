@@ -9,9 +9,9 @@ tract=`jq -r '.track' config.json`
 names=(`cat names.txt`)
 indices='index.txt'
 
-# make output directory
-[ ! -d ./tcks ] && mkdir -p ./tcks
-outdir='./tcks'
+# make output directory: the neuro/tcks output (./tcks) holds the bundles in tcks/ beside tcks.json
+[ ! -d ./tcks/tcks ] && mkdir -p ./tcks/tcks
+outdir='./tcks/tcks'
 
 # generate individual tractograms of all nodes
 echo "generating individual tractograms using connectome2tck"
